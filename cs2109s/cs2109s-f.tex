@@ -1,0 +1,776 @@
+\documentclass[10pt, landscape]{article}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{calc}
+\usepackage{multicol}
+\usepackage{ifthen}
+\usepackage[a4paper,margin=4mm]{geometry}
+\usepackage{amsmath,amsthm,amsfonts,amssymb}
+\usepackage{color,graphicx,overpic}
+\usepackage{hyperref}
+\usepackage{newtxtext} 
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{mathtools}
+\setlist{nosep}
+
+\usepackage[outputdir=../]{minted} % for code syntax highlighting
+\usepackage{mdframed} % framing, backgrounds
+
+% for including images
+\graphicspath{ {../images/} }
+
+% Turn off header and footer
+\pagestyle{empty}
+
+\newenvironment{tightcenter}{%
+  \setlength\topsep{0pt}
+  \setlength\parskip{0pt}
+  \begin{center}
+}{%
+  \end{center}
+}
+
+% redefine section commands to use less space
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%x
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}%
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand\rmdefault{\sfdefault}
+%  makes nested numbering (e.g. 1.1.1, 1.1.2, etc)
+\renewcommand{\labelenumii}{\theenumii}
+\renewcommand{\theenumii}{\theenumi.\arabic{enumii}.}
+\renewcommand\labelitemii{•}
+\renewcommand\labelitemiii{•}
+%  convenient absolute value symbol
+\newcommand{\abs}[1]{\vert #1 \vert}
+%  convenient floor and ceiling
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\ceil}[1]{\lceil #1 \rceil}
+%  convenient modulo
+\newcommand{\Mod}[1]{\ \mathrm{mod}\ #1}
+%  for logical not operator, iff symbol, convenient "if/then"
+\renewcommand{\lnot}{\mathord{\sim}}
+\let\then\rightarrow
+\let\Then\Rightarrow
+%  vectors
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+\newcommand{\VV}[1]{\overrightarrow{#1}}
+%  column vector
+\newcommand{\cvv}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+
+%  CODE
+\newcommand{\code}[1]{\textcolor{myred}{\texttt{#1}}}
+\newcommand{\codeb}[1]{\textcolor{myblue}{\texttt{#1}}}
+\newcommand{\python}[1]{\mintinline{py}|#1|}
+\newcommand{\inline}{\mintinline[fontsize=\normalsize]{text}}
+\newcommand\bggreen{\cellcolor{green!10}}
+
+\makeatother
+\definecolor{myblue}{cmyk}{1,.72,0,.38}
+\definecolor{myred}{cmyk}{0.0, 0.66, 0.30, 0.33}
+\everymath\expandafter{\the\everymath \color{myblue}}
+% Define BibTeX command
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Don't print section numbers
+\setcounter{secnumdepth}{0}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt plus 0.5ex}
+%% this changes all items (enumerate and itemize)
+\setlength{\leftmargini}{0.5cm}
+\setlength{\leftmarginii}{0.4cm}
+\setlength{\leftmarginiii}{0.5cm}
+\setlist[itemize,1]{leftmargin=2mm,labelindent=1mm,labelsep=1mm}
+\setlist[itemize,2]{leftmargin=3mm,labelindent=1mm,labelsep=1mm}
+\setlist[itemize,3]{leftmargin=3mm,labelindent=1mm,labelsep=1mm}
+
+%My Environments
+\newtheorem{example}[section]{Example}
+% =============================================================================================================
+
+\begin{document}
+\raggedright
+\footnotesize
+\begin{multicols}{4}
+
+
+% multicol parameters
+% These lengths are set only within the two main columns
+% \setlength{\columnseprule}{0.25pt}
+\setlength{\premulticols}{1pt}
+\setlength{\postmulticols}{1pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+\begin{center}
+    \fbox{%
+        \parbox{0.9\linewidth}{\centering \textcolor{black}{
+            {\Large\textbf{CS2109S}}
+            \\ \normalsize{AY24/25S2 Finals}}
+            \\ {\footnotesize \textcolor{myblue}{github.com/zeepheru}}
+        }%
+    }
+\end{center}
+
+\begin{center}
+    \fbox{%
+        \parbox{0.9\linewidth}{\centering \textcolor{black}{
+            {\Large\textbf{EXAM INFO}}
+            \\ $120$ minutes, $\sim40$ questions
+            \\ \textbf{SEAT:} MPSH1A, 49
+            }
+        }%
+    }
+\end{center}
+
+% \section{INTELLIGENT AGENTS}
+% \subsection{PEAS}
+% Performance measure, Environment, Actuators, Sensors
+
+% \textbf{Performance Measure} considerations:
+% \begin{itemize}
+%     \item What is best for whom? What are we optimizing? What information is available? Any unintended effects? What are the costs?
+
+%     \item \textbf{Rational Agent} chooses actions that maximise perf measure.
+% \end{itemize}
+% \subsection{Task Environment}
+% \begin{itemize}
+%     \item \textbf{Fully} or \textbf{Partially} Observable - can observe complete state of environment?
+%     \item \textbf{Deterministic} or \textbf{Stochastic} - randomness.
+%     \item \textbf{Strategic} or \textbf{Dumb} - prescence of other intelligent agents.
+%     \item \textbf{Episodic} or \textbf{Sequential} - episodic: choice of action in atomic episode depends \textbf{only} on the episode.
+%     \item \textbf{Static} or \textbf{Dynamic} - whether environment changes while agent is deliberating.
+%     \item \textbf{Discrete} or \textbf{Continuous} - distinct, clearly defined percepts and actions
+%     \item \textbf{Single} or \textbf{Multi}-Agent
+% \end{itemize}
+
+% \subsection{Agents}
+% Completely specified by the agent function.
+
+% \textbf{Agent structures}
+% \begin{itemize}
+%     \item \textbf{Simple Reflex} Agents - \code{if ... then}
+%     \item \textbf{Goal-based Agents} - knows what happens if an action is taken, pick based on goal
+%     \item \textbf{Utility-based} Agents - predicts utility
+%     \item \textbf{Learning} Agents - performance element
+% \end{itemize}
+
+% \code{Exploration} vs. \codeb{Exploitation}
+
+\section{SEARCH}
+
+\subsection{Criteria}
+\begin{itemize}
+    \item Completeness
+    \begin{itemize}
+        \item Complete $\Leftarrow \forall$ problems, solution exists.
+        \item Incomplete $\Leftarrow \exists$ problem, solution \textbf{does not} exists.
+    \end{itemize}
+    \item Optimal
+    \begin{itemize}
+        \item Optimal $\Leftarrow \forall$ solution-producing instance, solution is the best.
+    \end{itemize}
+    \item Optimal and Incomplete: $\exists$ problem with no solution, but all found solutions are optimal.
+\end{itemize}
+
+\section{Uninformed Search}
+
+% \begin{minted}[tabsize=4]{python}
+% frontier = Frontier()
+
+% frontier.append(Node(initial_state)
+% while frontier is not empty:
+% 	node = frontier.pop()
+% 	if node.state is goal:
+% 		return solution
+		
+% 	for action in actions(node.state):
+% 		next_state = transition(
+%             node.state, action)
+% 		frontier.add(Node(next_state))
+	
+% return failure    
+% \end{minted}
+
+\begin{itemize}
+    \item \textbf{BFS} - \code{Queue}, explore layer-by-layer
+    \item \textbf{UCS} - \code{Pqueue} (by path cost), creates "tiers" based on costs to reach nodes
+    \item \textbf{DFS} - \code{Stack}, go deep then backtrack
+    \item \textbf{Depth-Limited Search (DLS)} - limit max depth
+    \begin{itemize}
+        \item Yes DLS (DFS) is not complete and not optimal
+        \item "Depth-Limited BFS ensures that we can find the shortest path solution if it exists. The depth limit allows us to terminate in finite time if a solution does not exist."
+    \end{itemize}
+    \item \textbf{Iterative Deepening Search (IDS)} - DLS with incrementing depth limits
+    
+\end{itemize}
+
+$\begin{array}{| c | c | c | c | c |}
+    \hline\textbf{Search} & \textbf{Time} & \textbf{Space} & \textbf{Complete} & \textbf{Optimal} 
+    \\\hline\text{BFS} & \exp & \exp & \checkmark & \checkmark
+    \\\hline\text{UCS} & \exp & \exp & \checkmark & \checkmark
+    \\\hline\text{DFS} & \exp & m^k & \times & \times
+    \\\hline\text{DLS (DFS)} & \exp & \exp & \times & \times
+    \\\hline\text{IDS} & \exp & m^k & \checkmark & \checkmark
+    \\\hline\text{A*} & \exp & \exp & \checkmark^* & \textit{depends}
+    \\\hline\text{Minimax} & O(b^m) & m^k & \checkmark^* & \checkmark^*
+    \\\hline
+\end{array} 
+$\
+
+Time complexity: nodes generated; \\ Space complexity: size of frontier.
+
+\section{Informed Search}
+
+\subsection{A* Search}
+\begin{equation*}
+    f(n) = g(n) + h(n)
+\end{equation*}
+\begin{itemize}
+    \item $g(n)$: cost to reach $n$, $h(n)$: heuristic
+    \item Frontier: \code{PQueue( f(n) )}
+    \item Complexities are $\exp$
+    \item Complete if edges costs are positive and $b$ is finite
+    \item Optimality depends on heuristic
+\end{itemize}
+
+\subsection{Heuristics}
+
+\begin{itemize}
+    \item \textbf{Admissible}
+    \begin{itemize}
+        \item $h(n) \leq h^*(n)$ (true cost)
+        \item \textbf{Never over-estimates cost}, it is an optimistic estimate.
+        \item \code{Thrm}: adms. $h(n)$  $\implies$ A* w/ visited mem is optimal.
+        \item \textbf{Relaxed problem}: fewer restrictions. Optimal solution to a \textbf{relaxed problem} is an admissible heuristic.
+    \end{itemize}
+    \item \textbf{Consistent}: $\forall$ node $N$ and each successor $P$,
+    \begin{itemize}
+        \item $h(N) \leq c(N, P) + h(P)$ and $h(G) = 0$
+        \item \code{Thrm}: cnst. $h(n)$ $\implies$ A* w/ visited mem is optimal.
+    \end{itemize}
+    \item \textbf{Dominant}: $\forall n, \;h_1(n) \geq h_2(n) \implies h_1 \text{ dominates } h_2$
+\end{itemize}
+
+\section{Local Search}
+\begin{itemize}
+    \item SVM works 
+    \item Typically \code{incomplete} and \code{suboptimal}.
+    \item Finding **best successor** out of generated successors.
+\end{itemize}
+
+
+\section{Adversarial Search: Minimax}
+
+I'm sure you remember \code{Alpha-Beta pruning}; 
+Good move ordering improves pruning effectiveness.
+
+
+\textbf{Cutoff}: Halt search halfway and estimate value of midgame states using an \textbf{eval func}. Better handles large game trees.
+
+\section{MACHINE LEARNING}
+\begin{itemize}
+    \item \textbf{Unsupervised} Learning: \code{Unlabeled} data, find patterns/structure
+    \item \textbf{Supervised} Learning: \codeb{Labeled} data, learns mapping
+    \begin{itemize}
+        \item \textbf{Classification}: Predict discrete label or category
+        \item \textbf{Regression}: Predict continuous numerical value
+    \end{itemize}
+\end{itemize}
+Dataset $D = \left\{ (x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), \dots, (x^{(n)}, y^{(n)})\right\}$
+
+True data generating function $f^*(x)$
+
+\textbf{Hypothesis class} $H$ Set of all possible models/functions $h:X\to Y$
+
+\subsection{Performance Measure}
+\textbf{Regression}: $MAE, MSE$
+
+\textbf{Classification}: $Accuracy = \frac{1}{N} \sum \mathbf{1}_{\hat{y}^{(i)} = y^{(i)}}$
+
+\begin{center}
+\includegraphics[width=0.32\linewidth]{cs2109s/images/confusion-matrix_v2.png}
+\end{center}
+
+
+\begin{itemize}
+    \item \textbf{Accuracy}: ${TP+TN}/total$
+    \item \textcolor{myred}{\textbf{Precision}: $TP / (TP + FP)$
+    \\ Number of correct out of predicted positives.}
+    
+    \item \textcolor{myblue}{\textbf{Recall}: $TP / (TP+FN)$
+    \\ Number predicted out of \textbf{actual} positives.}
+   
+    \item \textbf{F1 Score}: $2 \cdot (1/P + 1/R)^{-1}$
+\end{itemize}
+
+\section{Decision Trees}
+Given $n$ boolean attributes, $2^{2^n}$ distinct trees.
+
+\begin{center}
+\textbf{Entropy} \textit{(negative summation of logs)}:
+
+\begin{align*}
+    I(P(v_1) \dots P(v_k)) = -\sum^k_{i=1} P(v_i) \log_2P(v_i) \\
+\end{align*} 
+$I(P(+) , P(-)) = -\frac{p}{p+n} \log_2\frac{p}{p+n}-\frac{n}{p+n}\log_2\frac{n}{p+n}$
+
+
+\textbf{Information Gain}: \\
+$I$ before dividing - weighted mean $I$ after dividing
+\begin{align*}
+    remainder(A) = \sum^v_{i=1} \frac{p_i+n_i}{p+n}I\left( \frac{p_i}{p_i+n_i}, \frac{n_i}{p_i+n_i}\right)\\
+    IG(A) = I\left( \frac{p_i}{p_i+n_i}, \frac{n_i}{p_i+n_i}\right) - remainder(A)
+\end{align*}
+
+\end{center}
+
+\subsection{Decision Tree Learning}
+
+Greedy, top-down, recursive.
+
+% \includegraphics[width=0.9\linewidth]{cs2109s/images/dtl.png}
+
+Decision trees can have issues of \textbf{overfitting} when generalized to new test data.
+
+\textbf{Occam's Razo}r: prefer \textbf{short/simple} hypotheses over \textbf{long/complex}. Less likely to be concidences.
+
+\textbf{Pruning}
+\begin{itemize}
+    \item \textbf{Min-sample leaf}: Min threshold required to be in a leaf node. If splitting **creates a leaf** with nodes $<$ \codeb{}{threshold}, **do not split**.
+    \item \textbf{Max-depth}: Note that depth is of path from \code{root} to \code{leaf}
+\end{itemize}
+
+\textbf{Data Preprocessing}
+\begin{itemize}
+    \item Partition continuous values (binning)
+    \item Deal with missing values: assign common value, drop attribute, drop rows...
+\end{itemize}
+
+
+\section{LINEAR Regression}
+Features $x^{(i)} \in \mathbb{R}^d$; target $y^{(i)}\in \mathbb{R}$
+
+\textbf{Linear model}: 
+\begin{align*}
+h_w(x) = w_0(x_0:1) + w_1x_1 + \dots + w_dx_d = w^Tx
+\end{align*}
+\textbf{Feature Transformations}
+\begin{itemize}
+    \item \textbf{Feature Engineering}
+    \begin{itemize}
+        \item Add a new feature: $z=x^k, z=\log(x), z=e^x$
+        \item $\log$ suppresses large values, $e^x$ exaggerates them.
+    \end{itemize}
+    \item \textbf{Feature Scaling}
+    \begin{itemize}
+        \item Min-max scaling: $z_i = \frac{x_i - \min(x_i)}{\max(x_i)-\min(x_i)}$ \\
+        This one is to $[0,1]$
+        \item Standardization: $z_i = \frac{x_i-\mu_i}{\sigma_i}$
+    \end{itemize}
+\end{itemize}
+
+\textbf{Loss: MSE}
+
+\begin{align*}
+    J_{MSE}(w) = \frac{1}{2N}\sum^N_{i=1} \left(h_w(x^{(i)})-y^{(i)}\right)^2
+\end{align*}
+
+\subsection{Normal Equation}
+\begin{align*}
+    w = (X^TX)^{-1}X^TY
+\end{align*}
+\begin{itemize}
+    \item Slow, inverting requires $O(d^3)$
+    \item $X^TX$ needs to be \code{invertible}.
+    \item Isn't sensitive to scale etc. like GD. (Solves it analytically)
+\end{itemize}
+
+\subsection{Gradient Descent}
+\begin{align*}
+    w_j \stackrel{update}\longleftarrow w_j - \gamma \frac{\partial J(w_0, w_1\dots)}{ \partial w_j}
+\end{align*}
+
+Learning rate $\gamma ? 0$, a hyperparameter.
+
+\vspace{2pt}
+\textbf{Theorems}: A \code{convex} function has a single global minimum; MSE loss function is \code{convex} for linear and polynomial regression.
+\vspace{2pt}
+
+To deal with differently-scaled features:
+\begin{itemize}
+    \item Normalize/Standardize \textit{(or other scaling)}
+    \item This can actually make GD \code{faster}.
+    \item Different learning rate $\gamma_i$ for each weight.
+\end{itemize}
+
+
+\textbf{Variants}
+\begin{itemize}
+    \item Introduce \code{randomness}, may escape local minima
+    \item \textbf{Mini-batch}: Consider subset of training data at a time.
+    \item \textbf{Stochastic (SGD}): Select \textbf{one} random data point at a time.
+\end{itemize}
+
+\section{LOGISTIC Regression}
+target $y \in \{0,1\}$
+
+\vspace{6pt}
+\textbf{Sigmoid/Logistic Function}
+\begin{align*}
+    \sigma(x) = \frac{1}{1+e^{-x}} \;\bigg|\; \sigma'(x) = \sigma(x)(1-\sigma(x))
+\end{align*}
+
+
+\begin{align*}
+    h_w(x) = \sigma(w_0x_0+w_1x_1+\dots +w_dx_d) = \sigma(w^Tx)
+\end{align*}
+Then compare against \code{decision threshold} (usually $0.5$).
+
+\textbf{Decision boundary}: separates classes in feature space.
+
+\vspace{6pt}
+\textbf{Non-linearly separable}: use non-linear \textbf{feature transformations}, 
+e.g. scale to $[-1,1]$, then $x^2$.
+
+\subsection{Loss: BCE}
+True value $y$, prediction $\hat y$:
+\begin{align*}
+    BCE(y, \hat y)= -y \log (\hat y) - (1-y)\log(1-\hat y)
+\end{align*}
+
+\vspace{2pt}
+NOTE: BCE is only good as a \codeb{loss} func, not \code{eval} func.
+\vspace{2pt}
+\textbf{Theorem}: BCE loss function is \code{convex} for logistic regression.
+\vspace{2pt}
+
+\subsection{Multi-class}
+target $y \in \{0,1,2, \dots,C\}$
+
+\textbf{One-vs-one}
+\begin{itemize}
+    \item Separate classifier for every pair.
+    \item Class with \textbf{most votes} selected.
+\end{itemize}
+\textbf{One-vs-rest}
+\begin{itemize}
+    \item Separate classifier for each class against \textbf{all other} classes.
+    \item Class with \textbf{highest probability} (confidence score) selected.
+\end{itemize}
+
+
+\section{Supervised Learning Extras}
+
+\begin{center}
+    \fbox{%
+        \parbox{0.9\linewidth}{\centering \textcolor{black}{Note the **difference** between an \code{Eval} 
+        vs \codeb{Loss} func!}
+        }%
+    }
+\end{center}
+
+\subsection{Dataset}
+\textbf{Quality}
+\begin{itemize}
+    \item relevance, noise, balance (classification)
+\end{itemize}
+
+\textbf{Quantity}: more usually $\to$ better, but containing \textbf{all} is simply \code{memorization}.
+
+\subsection{Model Complexity}
+Size and expressiveness. e.g. \code{Polynomial} higher complexity than \codeb{linear}.
+
+\begin{itemize}
+    \item \codeb{Simple model} good enough for simple truth, few data points needed
+    \\ \textit{high bias, low variance}
+    \item \code{Complex model} overfits if \textbf{few} data points given
+    \\ \textit{low bias, high variance}
+    \item \textbf{Bias}: Dependency to fit what it's capable of, \code{complex model} can fit data well $\to$ \textbf{low bias}.
+    \item \textbf{Variance}: How much model changes as \textbf{number of data points} changes.
+\end{itemize}
+
+\subsection{Hyperparameters}
+Predefined and adjusted manually. By comparison \textbf{parameters}, e.g. weights, are learned during training.
+\begin{itemize}
+    \item learning rate, feature transformations, batch size/iterations in mini-batch
+\end{itemize}
+
+\textbf{Hyperparmater Tuning}
+\begin{itemize}
+    \item Grid Search (exhaustive search): trying all possible combinations
+    \item Random Search: randomly sampling rates and Hyperparameters
+    \item Local Search: e.g. Hill climb
+\end{itemize}
+
+\section{Regularization}
+For each point, $J_{regularized}(w) = J(w) + \lambda P(w)$.
+
+\begin{align*}
+   \textbf{L1/Lasso} : P(w) = \sum w_j^2
+    , \space 
+    \textbf{L2/Ridge} : P(w) = \sum |w_j| 
+\end{align*}
+\begin{itemize}
+    \item L1 penalises weights same; can set weights to exactly $0$.
+    \item L2 heavily penalises large weights; only tends towrads $0$.
+\end{itemize}
+
+\begin{multline*}
+    \frac{\partial J_{reg}(w)}{\partial w_j} = \frac{1}{N}\sum \left(w^Tx^{(i)} - y^{(i)}\right) x_j^{(i)}+\lambda\frac{\partial P(w)}{\partial w_j}
+\end{multline*}
+
+\section{Kernel Method}
+
+\begin{align*}
+    h_\alpha(x) = \sum^N_{j=1}\alpha_jk(x^{(j)},x)
+\end{align*}
+
+Non-linearity without explicitly using transformations to higher-dim feature space.
+
+\subsection{Example}
+$k_{p2}(u,v) = \phi_{p2}(u)^T\phi_{p2}(v)$, where $\phi_{p2}$ generates polynomial combinations up to $n=2$.
+
+\section{SVM}
+
+Distance of $u$ to zero-offset hyperplane: $\frac{|w^Tu|}{||w||}$ 
+
+Decision rule: $w \cdot x + b$
+
+\begin{align*}
+    SVM_\alpha(x)=\text{sign}\left(
+    \sum_{i \; \in \text{ support vectors}}\alpha^{(i)} k(x^{(i)},x)
+    \right)
+\end{align*}
+
+\begin{itemize}
+    \item At least 1 negative and positive support vector each.
+    \item sparse: vectors far from margin do not affect.
+    \item margin $\neq$ decision boundary
+\end{itemize}
+
+\section{Unsupervised Learning}
+
+\fbox{%
+\parbox{0.96\linewidth}{\centering
+Given set of $N$ data pts $\{ x^{(1)}\dots x^{(N)}\}$, learn patterns.
+}}%
+
+\subsection{K-means}
+\textbf{Euclid distance}: $||u-v|| = \sqrt{\sum^d_{i=1}(u_i-v_i)^2}$
+
+For $k$ clusters $\mu_k$,
+\begin{minted}[tabsize=4]{python}
+for all k: init mu_k to random loc  
+while not converged():
+    for all points: update() closest centroid
+    for all centroids: update() location
+\end{minted}
+
+\begin{itemize}
+    \item \textbf{Centroid} formula is basically a "mean vector".
+    \item \textbf{Distortion}: avr. \code{square distance} from pt to its centroid:
+    $J=\frac{1}{N}\sum^N_{i=1} || x^{(i)}-\mu_{c^{(i)}}||^2$ \vspace{2 pt}
+    \item \textbf{"Elbow Method"} for picking $k$.
+    \item K-means always \textbf{converges} (IF \textbf{deterministic} tie breaking used), just might be on subpar local minima.
+    \item Variants: \code{INIT}: use random pts as cntrds, or set following centroids as far as possible/using prob distribution; \textbf{k-medoids}: snap to pts
+\end{itemize}
+
+$K_{RBF}$: similarity between two points.
+
+\subsection{Dimensionality Reduction}
+
+$A = U\Sigma V^T$, Compressed $Z :=  \widetilde U^T X^T$.
+
+Reconstruction $\widetilde X^T := \widetilde U Z ; \space
+\widetilde X^T = \widetilde U \widetilde U^T X^T \approx X^T$
+
+Choose the \textbf{min} $k$ s.t. $(\sum^k_{i=1} \sigma_i^2) \big/ (\sum^N_{i=1} \sigma_i^2) \geq 0.99$
+
+Space reduction: $(M \times N) \to (M \times k) (k \times N)$
+
+\section{Perceptron}
+
+\begin{align*}
+    h_w(x) = g\left(\sum^d w_jx_j\right)
+\end{align*}
+
+Learning algorithm: select \textbf{one} misclassified instance:
+
+\begin{align*}
+    w \leftarrow w + \gamma \left (y^{(k)} - \hat y ^{(k)}\right ) x^{(k)}
+\end{align*}
+
+Check the specific sign func's behaviour for $=0$. Lecture: $z\geq0 \to +1$ else $-1$.
+
+\textbf{Logic Gates}
+\begin{itemize}
+    \item OR: $w_0 \lt 0  $ and $w_1, w_2 > |w_0|$
+    \item AND: $w_0 \lt 0  $ and $w_1, w_2 < |w_0|$, $w_1 + w_2 > |w_0|$
+\end{itemize}
+
+\subsection{Neural Networks Misc Notes:}
+
+Softmax: $g(z_i) = \frac{e^{x_i}}{\sum^c_{j=1}e^{z_j}} \in [0,1]$
+
+\begin{itemize}
+    \item Linear activation multi-layer $\to$ just a single matrix multiplication.
+    \item Bias is meant to shift the activation threshold.
+\end{itemize}
+
+\includegraphics[width=1\linewidth]{cs2109s/images/forwardprop.png}
+
+\section{Backprop}
+
+\subsection{Chain Rule}
+\begin{center}
+    \includegraphics[width=0.7\linewidth]{cs2109s/images/chainrule1.png}
+    \includegraphics[width=0.8\linewidth]{cs2109s/images/chainrule2.png}
+\end{center}
+
+\subsection{Backprop}
+
+\begin{align*}
+    w_j \leftarrow w_j - \gamma \frac{\partial L }{\partial w_j}
+\end{align*}
+
+Sigmoid derivative: $\sigma'(x) = \sigma(x)(1-\sigma(x))$
+\vspace{2 pt}
+A notation for multi-layer NN:
+
+\begin{align*}
+    X \stackrel{w^{[1]}}\longrightarrow f^{[1]}
+    \stackrel{g^{[1]}}\longrightarrow a^{[1]}
+    \stackrel{w^{[2]}}\longrightarrow \dots \to
+    f^{[n]} \stackrel{g^{[n]}}\longrightarrow \widehat Y
+\end{align*}
+
+\section{Convolution}
+\begin{align*}
+    \text{Output } X_1 = \left\lfloor \frac{X-Kernel+2\cdot Padding}{stride}\right\rfloor + 1
+\end{align*}
+
+Can convolve between muiltiple channels.
+
+Receptive field:
+\begin{align*}
+    r_i &= r_{i-1} + (kernel_i-1)\cdot j_{i-1} \\
+    j_ i&=j_{i-1} \cdot stride_i
+\end{align*}
+
+\section{Recurrent}
+
+LSTM remembers/forgets hidden states, mitigate vanishing gradient.
+
+\subsection{Self-Attention}
+$i$-th query for $j$-th key:
+\begin{align*}
+    \text{Attention Score: } \alpha_{ij} = k^j \cdot q^i = (k^j) ^T q^i
+\end{align*}
+
+\includegraphics[width=0.9\linewidth]{cs2109s/images/selfattention.png}
+
+\begin{enumerate}
+    \item Linear Projection: Query $q_i = W^q x^i$ ; Key $k_i = W^k x^i$ ; Value $v_i = W^v x^i$
+    \item Compute Attention Scores $\alpha_{ij} = k^j \cdot q^i$
+    \item Apply Softmax
+    \item Aggregate Information $h^i = \sum_j \alpha'_{ij}v^j$
+\end{enumerate}
+
+\includegraphics[width=0.9\linewidth]{cs2109s/images/selfattention_matrices.png}
+
+\subsection{Masked self-attention layer (1-M)} 
+
+To use attention layers in recurrent manner: set attention scores \textit{behind} to $\infty$ so softmax ignores them.
+
+\subsection{Cross-Attention Layer (M-M')}
+
+$$\begin{matrix}x^1\\\vdots\\x^{T_x}\end{matrix} \to Encoder \longrightarrow Decoder \to 
+\begin{matrix}y^1\\y^2\\\vdots\\y^{T_y}\end{matrix}$$
+
+Where the encoder outputs a \textit{representation} of the input sequence (e.g. vectors).
+
+\includegraphics[width=0.9\linewidth]{cs2109s/images/crossattention.png}
+
+Basically, do attention calculations between \code{encoder (keys)} and \codeb{decoder (queries)}.
+
+\subsection{Transformer}
+\code{Encoder} and \codeb{Decoder blocks}; its encoder and decoder are \textbf{stacks} of the \code{Encoder} and \codeb{Decoder blocks}.
+
+\subsection{Positional Encoding}
+For $d$ dimensions,
+
+
+\begin{multicols}{2}
+\begin{align*}
+    PE(i, 2k) = \sin(\frac{i}{10000^{2k/d}})
+    \\ PE(i, 2k+1) = \cos(\frac{i}{10000^{2k/d}})
+\end{align*}
+\begin{align*}
+    \begin{bmatrix}
+    \sin(k=0)\\
+    \cos(k=0)\\
+    \sin(k=1)\\
+    \cos(k=1)\\\
+    \vdots
+    \end{bmatrix}
+\end{align*}
+\end{multicols}
+
+
+\section{Neural Networks++ Misc Notes}
+
+\begin{itemize}
+    \item CNN and RNN use weight sharing.
+    \item \textbf{Dropout} (prevent overfit): randomly set weights (activations/connections) to $0$.
+    \item \textbf{Vanishing Gradient}: small gradients get multiplied, note $\sigma \in [0,0.25], \tanh \in [0,1]$; Exploding gradient (mitigate with gradient clipping)
+    \item ReLU fixes vanishing gradient, LReLU fixes dying ReLU (unlikely to recover if dead).
+    \item If test loss going up, may not be overfitting and can still improve (\textbf{importantly}, check decision boundary if available - better indication of overfitting).
+    \item Convex optimization only refers to linear and logistic, the others are still GD but non-convex functions.
+\end{itemize}
+
+% ===================== >>
+\section{MISC}
+$$\log_b(a) = \frac{\log_x(a)}{\log_x(b)}$$
+
+Random classification (as a comparison) can use either equal probabilities or be based on the \textbf{group sizes}. 
+
+
+
+% ======= END END END END ===============
+
+\end{multicols}
+
+% =============================================================================================================
+
+
+
+
+% \section{FIXXXXXXXXX}
+% \begin{minipage}{0.4\linewidth} 
+
+
+    
+
+
+    
+% \end{minipage}%
+% \begin{minipage}{0.6\linewidth}   
+%     \begin{multicols}{2}
+%         More text.
+%     \end{multicols}
+% \end{minipage}
+
+\end{document}
