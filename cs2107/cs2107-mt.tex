@@ -1,0 +1,618 @@
+\documentclass[10pt, landscape]{article}
+% \documentclass[10pt]{article}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{calc}
+\usepackage{multicol}
+\usepackage{ifthen}
+\usepackage[a4paper,margin=4mm]{geometry}
+\usepackage{amsmath,amsthm,amsfonts,amssymb}
+\usepackage{color,graphicx,overpic}
+\usepackage{hyperref}
+\usepackage{newtxtext} 
+\usepackage{enumitem}
+\usepackage[table, dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{mathtools}
+\setlist{nosep}
+
+\usepackage[outputdir=../]{minted} % for code syntax highlighting
+\usepackage{mdframed} % framing, backgrounds
+
+% for including images
+\graphicspath{ {../images/} }
+
+% Turn off header and footer
+\pagestyle{empty}
+
+\newenvironment{tightcenter}{%
+  \setlength\topsep{0pt}
+  \setlength\parskip{0pt}
+  \begin{center}
+}{%
+  \end{center}
+}
+
+% redefine section commands to use less space
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%x
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}%
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand\rmdefault{\sfdefault}
+
+% =========== COMMANDS =================================
+%  makes nested numbering (e.g. 1.1.1, 1.1.2, etc)
+\renewcommand{\labelenumii}{\theenumii}
+\renewcommand{\theenumii}{\theenumi.\arabic{enumii}.}
+\renewcommand\labelitemii{•}
+\renewcommand\labelitemiii{•}
+%  convenient absolute value symbol
+\newcommand{\abs}[1]{\vert #1 \vert}
+%  convenient floor and ceiling
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\ceil}[1]{\lceil #1 \rceil}
+%  convenient modulo
+\newcommand{\Mod}[1]{\ \mathrm{mod}\ #1}
+%  for logical not operator, iff symbol, convenient "if/then"
+\renewcommand{\lnot}{\mathord{\sim}}
+\let\then\rightarrow
+\let\Then\Rightarrow
+%  vectors
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+\newcommand{\VV}[1]{\overrightarrow{#1}}
+%  column vector
+\newcommand{\cvv}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+%  misc math
+\newcommand{\limtoinf}[1]{\lim_{#1 \to \infty}}
+
+%  =========== CODE =============================================
+\newcommand{\code}[1]{\textcolor{myred}{\texttt{#1}}}
+\newcommand{\codeb}[1]{\textcolor{myblue}{\texttt{#1}}}
+\newcommand{\python}[1]{\mintinline{py}|#1|}
+\newcommand{\inline}{\mintinline[fontsize=\normalsize]{text}}
+\newcommand\bggreen{\cellcolor{green!10}}
+
+% ==== COLORS ====
+\makeatother
+\definecolor{myblue}{cmyk}{1,.72,0,.38}
+\definecolor{myred}{cmyk}{0.0, 0.66, 0.30, 0.33}
+% set all math color to blue
+% \everymath\expandafter{\the\everymath \color{myblue}} 
+
+% Define BibTeX command
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Don't print section numbers
+\setcounter{secnumdepth}{0}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt plus 0.5ex} % paragraph skip
+%% this changes all items (enumerate and itemize)
+\setlength{\leftmargini}{0.5cm}
+\setlength{\leftmarginii}{0.4cm}
+\setlength{\leftmarginiii}{0.5cm}
+\setlist[itemize,1]{leftmargin=2mm,labelindent=1mm,labelsep=1mm}
+\setlist[itemize,2]{leftmargin=3mm,labelindent=1mm,labelsep=1mm}
+\setlist[itemize,3]{leftmargin=3mm,labelindent=1mm,labelsep=1mm}
+
+%My Environments
+\newtheorem{example}[section]{Example}
+
+% *** CS2107-SPECIFIC ***
+% Actors
+\newcommand{\Alice}{\colorbox{Mulberry}{\textcolor{White}{A}}}
+\newcommand{\Bob}{\colorbox{MidnightBlue}{\textcolor{White}{B}}}
+\newcommand{\Eve}{\colorbox{Apricot}{\textcolor{RawSienna}{E}}}
+\newcommand{\Mallory}{\colorbox{Red}{\textcolor{Yellow}{M}}}
+
+\newtcolorbox{threatModel}{
+    colback=red!5!white, 
+    colframe=red!75!black,
+    left=2pt,right=2pt,top=1pt,bottom=1pt,
+    arc=0pt, boxrule=0.3mm
+}
+
+\newtcolorbox{infoBox}{
+    colback=blue!3!white, 
+    colframe=blue!45!white,
+    left=2pt,right=2pt,top=1pt,bottom=1pt,
+    arc=0pt, boxrule=0.3mm
+}
+
+\newcommand{\xor}{\oplus}
+
+% =============================================================================================================
+
+\begin{document}
+\raggedright
+\footnotesize
+\begin{multicols}{3}
+
+% multicol parameters
+% These lengths are set only within the two main columns
+% \setlength{\columnseprule}{0.25pt}
+\setlength{\premulticols}{1pt}
+\setlength{\postmulticols}{1pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+% Exam info boxes
+\begin{center}
+    \fbox{%
+        \parbox{0.9\linewidth}{\centering \textcolor{black}{
+            {\Large\textbf{CS2107}}
+            \\ \normalsize{AY25/26S1 Midterm}}
+            \\ {\footnotesize \textcolor{myblue}{github.com/zeepheru}}
+        }%
+    }
+\end{center}
+
+\begin{center}
+    \fbox{%
+        \parbox{0.9\linewidth}{\centering \textcolor{black}{
+            {\Large\textbf{EXAM INFO}}
+            \\ $60$ minutes
+            \\ \textbf{SEAT:} MPSH1A, 55
+            }
+        }%
+    }
+\end{center}
+
+
+The characters \Alice \Bob \Eve \Mallory
+
+Assume $2^{64} \approx 10^{19}$ is practically computable.
+
+\section{Maths}
+
+$n$-bit number ranges from $2^{n-1}$
+
+\subsection{XOR}
+
+\begin{itemize}
+    \item $C=P \xor X \implies P = C \xor K$
+    \item $A \xor B = B \xor A$ and $(A \xor B) \xor C = A \xor (B \xor C)$
+    \item Bit flipping: $A \xor 0_n = A$ and $A \xor 1_n = \neg A$
+    \item $C_1 = P_1 \xor K, C_2 = P_2 \xor K \implies C_1\xor C_2 = P_1\xor P_2$
+    \item $A \xor A = 0$
+\end{itemize}
+
+\section{Basics}
+
+\textbf{C-I-A Triad: }
+\begin{itemize}
+    \item \textbf{Confidentiality}: attacker steal
+    \item \textbf{Integrity}: attacker modify
+    \item \textbf{Availability}: attacker prevent others from using
+\end{itemize}
+
+Etc: authenticity (along with non-repudiation, can be under "I"), accountability
+
+Threat models: Attacker's goals and capabilities
+
+"Adversarial Thinking"
+
+\begin{infoBox}
+    \textbf{Kerckhoffs’s principle}: A system should be secure even if everything about the system, except the secret key, is public knowledge, i.e. algorithms, processes
+\end{infoBox}
+
+\section{Encryption}
+
+(symmetric-key, i.e. \Alice and \Bob know $k$)
+
+\subsection{Threat Model, Requirement}
+
+\begin{threatModel}
+    \subsubsection{Goal}
+    \begin{itemize}
+        \item \textbf{Total Break}: Get $k$
+        \item \textbf{Partial Break}: Just extract info or decrypt without knowing $k$
+        \item \textbf{Distinguishability}
+    \end{itemize}
+\end{threatModel}
+
+\begin{threatModel}
+    \subsubsection{Capability}
+    \begin{itemize}
+        \item \textbf{Ciphertext-only}: Knows $(c_i)$s, and some limited info about $m$
+        \item \textbf{Known Plaintext}: Knows $(m_i, c_i)$s
+        \item \textbf{CPA - Chosen Plaintext}: Encryption Oracle
+        \item \textbf{CCA2 - Chosen Ciphertext}: Decryption Oracle
+    \end{itemize}
+\end{threatModel}
+
+Design against \textbf{weakest goal, strongest capability}!
+
+\subsection{Ciphers}
+
+Classical ciphers: substitution (brute force, freq analysis), permutation, one-time pad.
+
+Intuition on \textbf{perfect secrecy}: the attacker gains zero additional knowledge about $x$ upon seeing $c$.
+
+\subsection{(Block Cipher) Modes of Operation}
+
+DES: 56-bit. AES: 128-bit block, key is 128, 192, or 256
+
+ECB, CBC, CTR, GCM
+
+\subsubsection{ECB}
+
+\[
+c_i = Enc_k(x_i) \; \mid \; x_i = Dec_k(c_i)
+\]
+
+Deterministic: content of block leaks (white background of PNG image)
+
+\subsubsection{CBC}
+
+Encryption:
+
+\begin{gather*}
+    c_0 = IV \; \mid \;
+    c_i = Enc_k(x_i \xor c_{i-1})
+\end{gather*}
+
+Decryption:
+\[
+    x_i = Dec_k(c_i) \xor c_{i-1}
+\]
+
+\subsubsection{CTR}
+
+Encryption:
+\begin{gather*}
+    c_0 = IV \; \mid \;
+    r_i = Enc_k(IV + i) \to c_i=r_i \xor x_i
+\end{gather*}
+
+Decryption (also ENC to get $r_i$):
+\begin{gather*}
+    r_i = Enc_k(IV + i) \to x_i=r_i \xor c_i
+\end{gather*}
+
+
+\subsubsection{GCM}
+
+Note: authenticated encryption is secure against decryption oracle. E.g. encrypt then mac, mac then encrypt, encrypt and mac (secure way), or just GCM
+
+\subsubsection{PKCS\#7 Padding}
+
+01, 02 02, 03 03 03, etc.
+
+\subsection{Stream Cipher}
+
+\begin{gather*}
+    k, IV \longrightarrow \text{Generator} \longrightarrow r_1r_2\dots r_n \\ 
+    c =  r_1r_2\dots r_n \xor x_1x_2\dots x_n \\
+    \text{ciphertext} = IV \,|| \,c
+\end{gather*}
+
+(Generator is deterministic)
+
+IV cannot be the same, you know what happens :D
+
+\subsection{Attacks}
+
+\subsubsection{Meet-in-the-middle}
+
+For 2DES:
+\begin{itemize}
+    \item Optimize storage: fix last $s$ bits: $2^{k+1 +2s}$ ops, $2^{k+1 -s}$ storage
+\end{itemize}
+
+So 3DES instead (only 112 or \textit{108 bits} of security)
+
+For 4DES:
+\begin{itemize}
+    \item Each side is $2^{2\cdot 56} \cdot 2 = 2 ^ {113}$ if 1st round values are not stored.
+    \item If 1st round values are stored, each side is $2^{56} + 2^{112}$.
+\end{itemize}
+
+\subsubsection{Padding Oracle Attack}
+
+Lecture example:
+\begin{itemize}
+    \item Let $IV' = IV \xor 00, 00,00,00, t, 07,07,07$
+    \item Send $(IV' ||c)$ to dec oracle
+    \item If YES, output $X_4 = (04 \xor t)$
+\end{itemize}
+
+\includegraphics[width=1.0\linewidth]{cs2107/images/paddingoracle1.png}
+\includegraphics[width=1.0\linewidth]{cs2107/images/paddingoracle2.png}
+
+\section{Passwords}
+
+(1) Bootsrapping → (2) Authentication → (3) Password Reset
+
+\subsection{Strength}
+
+\textbf{Entropy}:
+
+$k$ bits of entropy - $2^k$ guesses required to exhaust possibility space.
+
+Entropy $H = \log_2(N^L) =L \cdot \log_2 N$
+
+\subsection{Attacks}
+
+\textbf{Other}:
+\begin{itemize}
+    \item Bootstrapping - intercept initialization of password, default passwords, etc.
+    \item Password reset - security questions, social eng.
+\end{itemize}
+
+
+\subsubsection{Stealing}
+
+Sniffing (side-channel attacks), phishing, undeleted cache/stolen password file
+
+\subsubsection{Searching}
+
+\textbf{Online} Dictionary Attack (50 bits)
+
+\textbf{Offline} Dictionary Attack (128 bits)
+
+
+\subsection{Hashing and Salting}
+
+\begin{itemize}
+    \item $key = KDF(password)$, e.g. Hash
+    \item $key = H(H(H(\dots(password)\dots)))$ - $n$ rounds of hashing - make dictionary attacks slower by factor of $n$.
+    \item \textbf{SALT} - ensures two users with the same password don't have the \textbf{same hash}.
+\end{itemize}
+
+\textbf{Rainbow tables}: Precomputed hashes, each next level references the last level's already-computed hashes.
+
+\section{Credentials etc.}
+
+\subsection{Biometrics}
+
+FMR (FP), FNMR (FN)
+
+"Threshold" - similarity threshold on biometric system. \textbf{Higher} threshold = \textbf{stricter}.
+
+\subsection{2/MFA}
+
+\textbf{Factor types}: something you \textbf{know} (pw/pin), something you \textbf{have} (phone/token/card), who you are ...
+
+\section{Authentication (Data Origin)}
+
+\subsection{PKC}
+
+Needs just $n$ (pubkey, privkey) compared to $n(n-1)/2$ keys for symmetric key.
+
+\begin{threatModel}
+    \begin{itemize}
+        \item Given pubkey and ciphertext, get info about plaintext
+        \item $\implies$ difficult to get privkey from pubkey
+        \item Enc Oracle assumed
+    \end{itemize}
+\end{threatModel}
+
+
+Discrete $\log$-based PKC: Elgamal, e.g. ECC, $\sim300$ bits for equivalent of $2048$-bit RSA.
+
+\subsubsection{(Textbook) RSA}
+
+\begin{enumerate}
+    \item Choose 2 large primes $p, q$, find $n = pq$
+    \item Find enc expt $e$ with no common factor with $p-1, q-1$
+    \begin{itemize}
+        \item Let $\phi(n) = (p-1)(q-1)$
+    \end{itemize}
+    \item Find dec expt $d$ where $de \bmod \phi(n) =1$
+    \begin{itemize}
+        \item[] \textcolor{Gray}{\textit{Or: $d = e^{-1}\text{ mod } \phi(n)$ and $de = 1 \text{ mod } \phi(n)$}}
+    \end{itemize}
+    \item \textbf{Pubkey}: $(n,e)$ ; \textbf{Privkey}: $d$
+\end{enumerate}
+
+\begin{itemize}
+    \item Encrypt: $c = m^e \bmod n$
+    \item Decrypt: $m = c^d \bmod n$
+\end{itemize}
+
+Encryption and decryption can be reversed (the exponents $e, d$).
+
+NIST: 128-bit AES $\approx$ 3072-bit RSA
+
+PKCS\#1 (v1.5) "Optimal" Padding:
+\begin{itemize}
+    \item Make up the full $k$ (1024, 2048) bits
+    \item Has this random $PS$ randomised padding string, adds \textbf{semantic security}
+    \item RSA is \textit{homomorphic} wrt $\times$: $Enc(m_1)\cdot Enc(m_2) = Enc(m_1\cdot m_2)$ - useful but also vulnerable, fixed with padding
+    \item Note that RSA signatures are padded with \code{0xFF}
+\end{itemize}
+
+Encrypt \textbf{large} message/file - use AES on message, encrypt that key with PKC.
+
+\subsection{Unkeyed Hash}
+
+$\text{Hash}(\text{message}) = \text{digest}$
+
+\begin{threatModel}
+    \textbf{Collision Resistant}:
+    
+    Difficult to find $m_1, m_2$ s.t. $h(m_1) = h(m_2)$
+\end{threatModel}
+\begin{threatModel}
+    \textbf{2nd pre-image}
+
+    Given $m_1$, \textbf{find} $m_2$ s.t. $h(m_1) = h(m_2)$
+
+    \textbf{Pre-image/One-way}
+
+    Given $y$, find $m$ s.t. $h(m) = y$
+\end{threatModel}
+
+\subsubsection{Usage: File Verification}
+
+$F \xrightarrow{unsecure} F' \to h(F')$, verify with:
+
+$h(F) \xrightarrow{secure} h(F)$
+
+Attacker: 2nd pre-image ; But should defend against all false $F'$.
+
+\begin{infoBox}
+    Assumes $\exists$ secure channel. If no secure channel, need to \textbf{protect digest}:
+    \begin{itemize}
+        \item Symmetric key: \codeb{mac}
+        \item Pubkey: \codeb{digital signature}
+    \end{itemize}
+\end{infoBox}
+
+\subsection{Keyed Hash: mac}
+
+\begin{threatModel}
+    \textbf{Forgery (mac)}:\\
+    Without knowing key $k$, even after seeing \textcolor{red}{\textbf{many}} $m$-$mac$ pairs, can't forge a new valid ($m'$, $mac'$) pair.
+\end{threatModel}
+
+CBC-mac (AES-CBC)
+\includegraphics[width=0.7\linewidth]{cs2107/images/cbc_mac.png}
+
+HMAC: $HMAC_k(x) = SHA_1\big[\big(K \xor opad \big) || SHA_1\big((K \xor ipad) || x\big)\big]$
+\begin{itemize}
+    \item $opad=36\dots36 \; ; ipad=5c\dots5c$
+\end{itemize}
+
+\subsubsection{Usage}
+
+$k$ known between \Alice and \Bob.
+
+$F \xrightarrow{unsecure} F' \to h(F')$, verify with:
+
+$mac_k(F) \to t \xrightarrow{unsecure} t \stackrel{?}= mac_k(F')$
+
+\subsection{Assymetric key: Signature}
+
+\begin{center}
+    \textbf{SIGN} using \textbf{PRIVKEY}; \textbf{VERIFY} using \textbf{PUBKEY}
+\end{center}
+
+\begin{threatModel}
+    \textbf{Forgery (mac)}:\\
+    Without knowing privkey, even after seeing \textcolor{red}{\textbf{many}} $m$-$sign$ pairs, can't forge a new valid ($m'$, $sign'$) pair.
+\end{threatModel}
+
+\subsubsection{Usage}
+
+$k_{pub}$ shared by \Alice.
+
+$F \xrightarrow{unsecure} F' \to h(F')$, verify with:
+
+$sign(k_{pri}, F) \to s \xrightarrow{unsecure} s \to  verify(F', s, k_{pub})$
+
+"Non-repudiation" - Someone cannot deny
+
+\subsubsection{Design}
+
+\begin{itemize}
+    \item Generation: large $X$ - HASH() → $h$ (e.g 256 bit) → sign with privkey → $S$ (fixed size, e.g 512 bit)
+    \item Verification: same $X$ - HASH() → $h$ → verify with pubkey with $S$ → yes/no
+\end{itemize}
+
+Not always encryption needed, e.g. DSA
+
+\subsubsection{RSA-based Signature}
+
+"Signature is the encrypted digest"
+
+Generation:
+
+$s = Enc_{RSA}\big( \langle k_{pri}, k_{pub}\rangle, \;h(X)\big)$
+
+Verification of $(X,s)$:
+
+$h(X) \stackrel{?}= Dec_{RSA}(k_{pub}, s)$
+
+\subsection{Birthday Attack}
+
+Approximation for $M$ messages and $T$ values:
+
+\begin{equation*}
+    P(\text{collision}) = 1 - \exp\left[-\frac{M^2}{2T}\right]
+\end{equation*}
+
+\begin{itemize}
+    \item $M = 1.17 \cdot 2^{k/2}$
+    \item $P(\text{collision})>0.5$ when $M > 1.17 \cdot \sqrt{T}$
+\end{itemize}
+
+\textbf{Two-pool Variation}:
+
+$n$-bit strings, $|S|=k, |T| = m$
+
+\begin{equation*}
+    P(\exists x, x\in S \land x \in T) \approx 1 -2.7^{-km\cdot 2^{-n}}
+\end{equation*}
+
+Quick Approximation: 
+
+\begin{itemize}
+    \item Simply set ${-km\cdot 2^{-n}} = 1$, i.e. $km=2^n$
+    \item Since $1-2.7^{-1} \approx 0.63 > 0.5$ which gives a good probability!
+\end{itemize}
+
+
+% ===================== >>
+\section{MISC}
+
+\textbf{Replay attacks} can be the easiest solution :3 Typically in authentication situations, also note when there is no random $r$, or nonce.
+
+\textbf{Time} as a seed: Either the attacker knows the rough time, or it's just $16/32$-bit, brute-forceable.
+
+Better to compress first then only encrypt.
+
+\section{Collated (Tutorial) Vulnerabilities}
+
+\begin{infoBox}
+    Always be \textbf{fully} aware of the attacker's capabilities. Read carefully.
+\end{infoBox}
+
+Pre-computed tables, much faster for time-sensitive decrypting.
+
+For ciphers, think about \textbf{repeated} messages or \textbf{repeated} IVs. Or ones that are \code{predictable}.
+
+No randomness, attacker can replicate from known/sniffable information.
+
+Key/key-related info is leaked in some way that it's much easier to brute force.
+
+Not cryptographically random.
+
+MITM can bypass 2FA.
+
+% ======= END END END END ===============
+
+\end{multicols}
+
+% =============================================================================================================
+
+
+
+
+% \section{FIXXXXXXXXX}
+% \begin{minipage}{0.4\linewidth} 
+
+
+    
+
+
+    
+% \end{minipage}%
+% \begin{minipage}{0.6\linewidth}   
+%     \begin{multicols}{2}
+%         More text.
+%     \end{multicols}
+% \end{minipage}
+
+\end{document}
