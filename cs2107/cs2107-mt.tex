@@ -110,10 +110,10 @@
 
 % *** CS2107-SPECIFIC ***
 % Actors
-\newcommand{\Alice}{\colorbox{Mulberry}{\textcolor{White}{A}}}
-\newcommand{\Bob}{\colorbox{MidnightBlue}{\textcolor{White}{B}}}
-\newcommand{\Eve}{\colorbox{Apricot}{\textcolor{RawSienna}{E}}}
-\newcommand{\Mallory}{\colorbox{Red}{\textcolor{Yellow}{M}}}
+\newcommand{\Alice}{\colorbox{Mulberry}{\textcolor{White}{A}} }
+\newcommand{\Bob}{\colorbox{MidnightBlue}{\textcolor{White}{B}} }
+\newcommand{\Eve}{\colorbox{Apricot}{\textcolor{RawSienna}{E}} }
+\newcommand{\Mallory}{\colorbox{Red}{\textcolor{Yellow}{M}} }
 
 \newtcolorbox{threatModel}{
     colback=red!5!white, 
@@ -192,11 +192,19 @@ $n$-bit number ranges from $2^{n-1}$
 \textbf{C-I-A Triad: }
 \begin{itemize}
     \item \textbf{Confidentiality}: attacker steal
+    \begin{itemize}
+        \item Anonymity, Privacy
+    \end{itemize}
     \item \textbf{Integrity}: attacker modify
+    \begin{itemize}
+        \item Non-Repudiation
+        \item \textbf{Authenticity} - \textit{quite common}
+        \item Also: \textit{Process integrity - "a running process executes exactly as intended, without unauthorized modification, interference, or corruption."}
+    \end{itemize}
     \item \textbf{Availability}: attacker prevent others from using
 \end{itemize}
 
-Etc: authenticity (along with non-repudiation, can be under "I"), accountability
+Etc: Accountability, Plausible deniability
 
 Threat models: Attacker's goals and capabilities
 
@@ -330,6 +338,25 @@ Lecture example:
 \includegraphics[width=1.0\linewidth]{cs2107/images/paddingoracle1.png}
 \includegraphics[width=1.0\linewidth]{cs2107/images/paddingoracle2.png}
 
+Consider $i=0$,
+
+\begin{gather*}
+    x_i = Dec_k(c_i) \xor c_{i-1} \implies x_i = Dec_k(c_i) \xor v_i \;\;(\text{the } IV)
+\end{gather*}
+
+We want to generate a $t_i$ s.t. sending $v_i' = (v_i\xor t_i)$ produces a desired (padding) $x'_i$:
+\begin{gather*}
+    Dec_k(c_i) \xor (v_i \xor t_i) = x' \\
+    t = x' \xor (Dec_k(c_i) \xor v_i) = x' \xor x
+\end{gather*}
+
+So, if we know $x=01$ and desired $x'=04$, then $t=01 \xor 04 = 03$.
+
+Also observe that, to reclaim the \textit{plaintext}:
+\begin{gather*}
+    \text{plaintext }x = x' \xor t
+\end{gather*}
+
 \section{Passwords}
 
 (1) Bootsrapping → (2) Authentication → (3) Password Reset
@@ -383,6 +410,8 @@ FMR (FP), FNMR (FN)
 \subsection{2/MFA}
 
 \textbf{Factor types}: something you \textbf{know} (pw/pin), something you \textbf{have} (phone/token/card), who you are ...
+
+2-Step Verification: e.g. email acc as additional factor - also accessed by password, "what you know"
 
 \section{Authentication (Data Origin)}
 
@@ -454,6 +483,8 @@ $\text{Hash}(\text{message}) = \text{digest}$
     Given $y$, find $m$ s.t. $h(m) = y$
 \end{threatModel}
 
+SHA, MD5
+
 \subsubsection{Usage: File Verification}
 
 $F \xrightarrow{unsecure} F' \to h(F')$, verify with:
@@ -478,6 +509,7 @@ Attacker: 2nd pre-image ; But should defend against all false $F'$.
 \end{threatModel}
 
 CBC-mac (AES-CBC)
+
 \includegraphics[width=0.7\linewidth]{cs2107/images/cbc_mac.png}
 
 HMAC: $HMAC_k(x) = SHA_1\big[\big(K \xor opad \big) || SHA_1\big((K \xor ipad) || x\big)\big]$
@@ -550,6 +582,8 @@ Approximation for $M$ messages and $T$ values:
 
 \textbf{Two-pool Variation}:
 
+Two pools of $2^n$ items each, select $k$ from one, select $m$ from the other.
+
 $n$-bit strings, $|S|=k, |T| = m$
 
 \begin{equation*}
@@ -589,7 +623,9 @@ Key/key-related info is leaked in some way that it's much easier to brute force.
 
 Not cryptographically random.
 
-MITM can bypass 2FA.
+MITM can bypass 2FA. This is the tutorial qn regarding SMS vs token.
+
+Even if the resultant hash (etc.) is long and difficult to iterate through, the \textbf{original input} may not be!
 
 % ======= END END END END ===============
 
