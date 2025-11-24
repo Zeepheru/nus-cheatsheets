@@ -1,0 +1,970 @@
+% \documentclass[10pt, landscape]{article}
+\documentclass[10pt]{article}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{calc}
+\usepackage{multicol}
+\usepackage{ifthen}
+\usepackage[a4paper,margin=4mm]{geometry}
+\usepackage{amsmath,amsthm,amsfonts,amssymb}
+\usepackage{color,graphicx,overpic}
+\usepackage{hyperref}
+\usepackage{newtxtext} 
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{mathtools}
+\setlist{nosep}
+
+\usepackage[outputdir=../]{minted} % for code syntax highlighting
+\usepackage{mdframed} % framing, backgrounds
+
+% for including images
+\graphicspath{ {../images/} }
+
+% Turn off header and footer
+\pagestyle{empty}
+
+\newenvironment{tightcenter}{%
+  \setlength\topsep{0pt}
+  \setlength\parskip{0pt}
+  \begin{center}
+}{%
+  \end{center}
+}
+
+% redefine section commands to use less space
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%x
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}%
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand\rmdefault{\sfdefault}
+
+% =========== COMMANDS =================================
+%  makes nested numbering (e.g. 1.1.1, 1.1.2, etc)
+\renewcommand{\labelenumii}{\theenumii}
+\renewcommand{\theenumii}{\theenumi.\arabic{enumii}.}
+\renewcommand\labelitemii{•}
+\renewcommand\labelitemiii{•}
+%  convenient absolute value symbol
+\newcommand{\abs}[1]{\vert #1 \vert}
+%  convenient floor and ceiling
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\ceil}[1]{\lceil #1 \rceil}
+%  convenient modulo
+\newcommand{\Mod}[1]{\ \mathrm{mod}\ #1}
+%  for logical not operator, iff symbol, convenient "if/then"
+\renewcommand{\lnot}{\mathord{\sim}}
+\let\then\rightarrow
+\let\Then\Rightarrow
+%  vectors
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+\newcommand{\VV}[1]{\overrightarrow{#1}}
+%  column vector
+\newcommand{\cvv}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+%  misc math
+\newcommand{\limtoinf}[1]{\lim_{#1 \to \infty}}
+
+%  =========== CODE =============================================
+\newcommand{\code}[1]{\textcolor{myred}{\texttt{#1}}}
+\newcommand{\codeb}[1]{\textcolor{myblue}{\texttt{#1}}}
+\newcommand{\python}[1]{\mintinline{py}|#1|}
+\newcommand{\inline}{\mintinline[fontsize=\normalsize]{text}}
+\newcommand\bggreen{\cellcolor{green!10}}
+
+%  =========== Custom Commands ====================================
+\newcommand{\leqp}{\leq_p} % polynomial reduction
+
+% ==== COLORS ====
+\makeatother
+\definecolor{myblue}{cmyk}{1,.72,0,.38}
+\definecolor{myred}{cmyk}{0.0, 0.66, 0.30, 0.33}
+% set all math color to blue
+% \everymath\expandafter{\the\everymath \color{myblue}} 
+
+% Define BibTeX command
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Don't print section numbers
+\setcounter{secnumdepth}{0}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt plus 0.5ex} % paragraph skip
+%% this changes all items (enumerate and itemize)
+\setlength{\leftmargini}{0.5cm}
+\setlength{\leftmarginii}{0.4cm}
+\setlength{\leftmarginiii}{0.5cm}
+\setlist[itemize,1]{leftmargin=2mm,labelindent=1mm,labelsep=1mm}
+\setlist[itemize,2]{leftmargin=3mm,labelindent=1mm,labelsep=1mm}
+\setlist[itemize,3]{leftmargin=3mm,labelindent=1mm,labelsep=1mm}
+
+%My Environments
+\newtheorem{example}[section]{Example}
+% =============================================================================================================
+
+\begin{document}
+\raggedright
+\footnotesize
+\begin{multicols}{2}
+
+
+% multicol parameters
+% These lengths are set only within the two main columns
+% \setlength{\columnseprule}{0.25pt}
+\setlength{\premulticols}{1pt}
+\setlength{\postmulticols}{1pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+\begin{center}
+    \fbox{%
+        \parbox{0.9\linewidth}{\centering \textcolor{black}{
+            {\Large\textbf{CS3230}}
+            \\ \normalsize{AY25/26S1 Finals}}
+            \\ {\footnotesize \textcolor{myblue}{github.com/zeepheru}}
+        }%
+    }
+\end{center}
+
+\begin{center}
+    \fbox{%
+        \parbox{0.9\linewidth}{\centering \textcolor{black}{
+            {\Large\textbf{EXAM INFO}}
+            \\ $150$ minutes, $\sim100$ marks: 
+            \\ 26 $\cdot$ 2 MCQ + 3 $\cdot$ 16 written
+            \\ \textbf{SEAT:} MPSH5, 34
+            }
+        }%
+    }
+\end{center}
+
+\section{Maths}
+
+$$1 + x \leq e^x$$
+
+$$\log_b(a) = \frac{\log_x(a)}{\log_x(b)}$$
+$$a=b^{\log_ba}$$
+
+$$\text{Stirling's Approx: } \log(n!) \in \Theta(n \log n)$$
+
+\textbf{Series}:
+\begin{itemize}
+    \item Arith: $\sum_{k=1}^nk = 1/2\cdot n(n+1)\in\Theta(n^2)$
+    \item Geo:  $\sum_{k=0}^nx^k = \frac{x^{n+1}-1}{x-1}$
+    \item Infinite Geo, $|x|<1$: $\sum_{k=0}^\infty x^k = \frac{1}{1-x}$
+    \item Harmonic: $\sum^n_{k=1}\frac{1}{k} = \ln n + O(1)$
+\end{itemize}
+
+$$\text{L'Hôpital: } \limtoinf{x} \frac{f(x)}{g(x)} = \limtoinf{x} \frac{f'(x)}{g'(x)}$$
+
+$$Pr(A|B) = Pr(A\cap B)/Pr(B)$$
+Bayes':
+\begin{align*}
+Pr(A|B) &= \frac{Pr(A)\cdot Pr(B|A)}{Pr(B)} \\&= \frac{Pr(A)\cdot Pr(B|A)}{
+Pr(A)\cdot Pr(B|A) + Pr(\bar A)\cdot Pr(B|\bar A)}
+\end{align*}
+
+
+\section{Asymptotics}
+
+\begin{tabular}{ |c|c| }
+    \hline
+      & if $\exists \,c, c_1, c_2, n_0 > 0$ s.t. $\forall n \geq n_0$ \\ 
+     \hline
+     $f(n) \in O(g(n))$ & $0 \leq f(n) \leq c \cdot g(n)$ \\ 
+     $f(n) \in \Omega(g(n))$ & $0 \leq c \cdot g(n) \leq f(n)$ \\ 
+     $f(n) \in \Theta(g(n))$ & $0 \leq c_1\cdot g(n) \leq f(n) \leq c_2\cdot g(n)$ \\ 
+     \hline
+\end{tabular}
+
+
+\begin{tabular}{ |c|c| }
+    \hline
+      & if $\forall c > 0, \exists \, n_0 > 0$ s.t. $\forall n \geq n_0$ \\ 
+     \hline
+     $f(n) \in o(g(n))$ & $0 \leq f(n) < c \cdot g(n)$ \\ 
+     $f(n) \in \omega(g(n))$ & $0 \leq c \cdot g(n) < f(n)$ \\ 
+     \hline
+\end{tabular}
+
+\vspace{0.5em}
+Limits:
+\begin{gather*}
+    \limtoinf{n}\frac{f(n)}{g(n)} = 0 \implies f(n) \in o(g(n))\\
+    \limtoinf{n}\frac{f(n)}{g(n)} < \infty \implies f(n) \in O(g(n))\\
+    0 < \limtoinf{n}\frac{f(n)}{g(n)} < \infty \implies f(n) \in \Theta(g(n))\\
+    \limtoinf{n}\frac{f(n)}{g(n)}> 0 \implies f(n) \in \Omega(g(n))\\
+    \limtoinf{n}\frac{f(n)}{g(n)} = \infty \implies f(n) \in \omega(g(n))
+\end{gather*}
+
+Generally,
+\begin{itemize}
+    \item Poly $<$ Exp $<$ Factorial
+    \item e.g. $n^{2.3} < 2^n < n!$
+\end{itemize}
+
+\subsection{Misc Asymptotics}
+
+Any exponential function with base $a > 1$ grows faster than \textbf{any} polynomial $n^k$ for $k > 0$.
+
+Exponential of \textbf{different bases} differs by an exponential factor.
+
+Polylog: $f(n) = (\log n )^c$ for some constant $c$. Faster than $O(n^\epsilon)$ for any $\epsilon>0$.
+
+\begin{gather*}
+    O(1)<  O(\log n)  <  O((\log n)^k) < O(n^\epsilon) \\ < O(n)  <  O(n \log n) < O(n^2) < O(2^n)
+    \\ < O(3^n) < \dots < O(n!) < O((2n)!)
+\end{gather*}
+
+\vfill\null
+\columnbreak
+\section{Recurrences}
+
+\textbf{4 Methods}: Telescoping, substitution, recursion tree, MT
+
+\subsection{Master Theorem}
+First let $d=\log_b a$. For $T(n)= aT(n/b) + f(n)$,
+
+Cases:
+\begin{enumerate}
+    \item $f(n) \in O(n^{d-\epsilon}) \implies T(n) \in \Theta(n^d)$ \\
+        Leaves dominate.
+    \item $f(n) \in \Theta(n^d\log^kn) \implies T(n) \in \Theta(n^d\log^{k+1}n)$
+    \item $f(n) \in \Omega(n^{d+\epsilon})\implies T(n)\in \Theta(f(n))$ \\
+        \textbf{Regularity condition}: for some $c<1$, $\forall  x, a\cdot f(x/b) \leq c\cdot f(x)$ \\
+        Root dominates.
+\end{enumerate}
+
+\subsection{Substitution}
+
+Prefer not to use induction if possible.
+
+Example - prove some $T(n)\in \Theta(n^2)$: $c_l \cdot n^2 \leq T(n) \leq c_h \cdot n^2$
+
+Lower bound is simple - just $n^2$; Upper bound - need to add some smaller terms in $n$, kind of a $c_1\cdot n^2 + c_2\cdot n$.
+
+\section{Proof of Correctness}
+
+\subsection{Iterative}
+\begin{itemize}
+    \item \textbf{Loop Invariant}: induction hypothesis
+    \item \textbf{Initialization}: base case - loop invariant true at start of 1st iteration
+    \item \textbf{Maintenance}:
+    \begin{itemize}
+        \item If loop invariant satisfied at start of iteration, must be satisfied at end of iteration
+    \end{itemize}
+    \item \textbf{Termination}: loop invariant at end of last iteration means algo is correct
+\end{itemize}
+
+\subsection{Recursive}
+
+\begin{itemize}
+    \item \textbf{Base Case}: correct for base case
+    \item \textbf{Inductive Step}: 
+    \begin{itemize}
+        \item (Strong induction) - assume that algo is correct for all inputs $< n$.
+        \item Then the algo must be correct for inputs of size $n$.
+    \end{itemize}
+    
+\end{itemize}
+
+\section{Randomized Algos}
+
+\begin{itemize}
+    \item \textbf{Las Vegas}: Output always correct, time complexity guarantee only in expectation, e.g. Rand-QSort
+    \begin{itemize}
+        \item Can always be converted to MC via Markov inequalities
+    \end{itemize}
+    \item \textbf{Monte Carlo}: Output correct with some prob, time complexity always correct (holds with prob 1), e.g. Freivalds'
+\end{itemize}
+
+\subsection{Techniques}
+\begin{itemize}
+    \setlength{\itemsep}{0.2em}
+    \item Principle of \textbf{Deferred Decision}
+    \item \textbf{Success Probabilities Amplification}
+    \begin{itemize}
+        \item Given an algo with $Pr[Success] \geq 1/2$, run $t$ times,
+        \item $Pr[Success] \geq 1- 1/2^t, Pr[Incorrect] \leq 1/2^t$
+    \end{itemize}
+    \item \textbf{Markov Inequality}
+    \begin{itemize}
+        \item[] $$Prob\big[X \geq a \cdot \mathbb{E}[X]\big] \leq \frac{1}{a}$$
+        \item If the expected runtime is $\mu$, the algorithm finishes in $c\cdot \mu, c\in \mathbb{R}$ with probability of at least $1-1/c$.
+        \item Asymptotic: \textbf{Expected} time complexity of A is $O(n \log n)$ $\implies$ time complexity of A is $O(n \log n)$ with prob at least $0.99$
+    \end{itemize}
+    \item \textbf{Linearity of Expectation}
+    \begin{equation*}
+        X = \sum^n_{i=1} X_i \; \implies \; \mathbb{E}[X] = \sum^n_{i=1} \mathbb{E}[X_i]
+    \end{equation*}
+    \item \textbf{Indicator Random Variables}
+    \begin{itemize}
+        \item Indicator RV $\mathbf{1}_\varepsilon$ for event $\varepsilon$: 
+        \item[] $$\mathbf{1}_\varepsilon = \begin{cases}
+            1, \;\; \text{if $\varepsilon$ occurs} \\
+            0, \;\; \text{otherwise.}
+            \end{cases}
+            $$
+        \item Note that the expectation of an IRV is the event’s prob.
+        \vspace{0.2em}
+        \item Useful for e.g. IRV $X_k$, then $T(n) = \sum_k X_k \cdot T(\dots | X_k)$
+    \end{itemize}
+    \item \textbf{Union Bound}: $Pr[A \cup B] = Pr[A] + Pr[B]$
+\end{itemize}
+
+\subsection{Hashing}
+\begin{itemize}
+    \item $m$ balls, $n$ bins
+    \item Expected number in a bin: $\frac{m}{n}$
+\end{itemize}
+
+\subsection{[Ex] Randomized Quicksort}
+
+Consider $X_{i,j}$ as the number of comparisons made between $a_i$ and $a_j$.
+
+\begin{gather*}
+\mathbb{E}[\text{num comparisons}]
+= \mathbb{E}\left[\sum_{1\leq i < j \leq n}X_{i,j}\right]
+\\ = \sum_{1\leq i < j \leq n}\mathbb{E}\left[X_{i,j}\right]
+= \sum_{1\leq i < j \leq n}\mathbb{E}\left[\varepsilon_{i,j}\right]
+\end{gather*}
+
+Claim that for any $1\leq i < j\leq n$, $Pr[\varepsilon_{i,j}] = 2/(j-i+1)$
+\begin{itemize}
+    \item Basically, a comparison between $a_i$ and $a_j$ is made iff one of them is the (first selected) pivot in this range $A_{ij}$.
+\end{itemize}
+
+That number of comparisons gets expanded to a sum of $n$ harmonic series', hence $O(n \log n)$.
+
+\newpage
+\subsection{[Ex] Freivald's Algorithm}
+
+Verifies \textbf{matrix multiplication}, whether $A \times B = C$
+
+Set $v = \begin{pmatrix}
+v_1\\
+v_2\\
+\vdots\\
+v_n
+\end{pmatrix}$ where $v_i$ is either 0 or 1 (with 1/2 prob each)
+
+Then check if $ABv = Cv$ - \textit{this needs only $O(n^2)$ time}
+\begin{itemize}
+    \item If $ABv = Cv$, output $AB=C$
+    \item While if $ABv \neq Cv$, output $AB \neq C$
+\end{itemize}
+
+Correctness: $AB \neq C\implies ABc \neq Cv$ - \textbf{not always true!}
+
+\vspace{0.5em}
+\textbf{Prob proof}: 
+
+\begin{itemize}
+    \item[] Set $C^* = \begin{pmatrix} c^*_{1,1} & \cdots & c^*_{1,n}\\
+        \vdots & \ddots & \vdots\\
+        c^*_{n,1} & \cdots & c^*_{n,n}
+        \end{pmatrix} = AB-C$; 
+        Let $u = \begin{pmatrix}
+        u_1\\ u_2\\ \vdots\\ u_n \end{pmatrix} = C^*v$
+    \item Answer ends up incorrect ($AB \ne C$ but  $ABv= Cv$) $\iff u = \begin{pmatrix}
+        0 \\ \vdots \\ 0
+    \end{pmatrix}$
+    \item So, Prob of the algorithm is correct = Prob( some $u_k$ in $u$ is nonzero )
+    \item Since $AB \neq C, \;\exists \,c^*_{i,j} \ne 0$
+    \item Using \textit{deferred decision}, can show that...
+    \begin{itemize}
+        \item Pick some $u_i$ that includes this $c^*_{i,j}v_j$
+        \item Fix $\{v_1\dots v_n\} \setminus \{v_j\}$ first.
+        \item Then \textbf{at most one} $v_j$ that makes $u_i = 0$
+        \item \textbf{at least one choice} of $v_j$ that makes $u_i \neq 0$
+    \end{itemize}
+    \item So, $Prob[u_i\ne 0] \geq \frac{1}{2} \implies Prob[\text{Algo is successful}] \geq \frac{1}{2}$
+\end{itemize}
+
+\vspace{0.5em}
+\section{Dynamic Programming}
+
+Optimal subproblems
+
+Multiple cases
+
+\vspace{0.5em}
+\section{Greedy Algorithms}
+
+\subsection{Paradigm}
+
+\begin{itemize}
+    \item Cast problem to make one greedy choice at each stage - one subproblem
+    \item Prove that there is always an optimal solution using \textbf{greedy choice}.
+    \begin{itemize}
+        \item (usually with exchange argument)
+    \end{itemize}
+    \item Use \textbf{optimal substructure} - prove that optimal soln to subproblem with greedy choice can get an optimal solution;
+    \begin{itemize}
+        \item (usually with contradiction/cut-and-paste or constructive \textit{(math)})
+    \end{itemize}
+\end{itemize}
+
+\textbf{More proof detail}
+\begin{itemize}
+    \setlength{\itemsep}{0.2em}
+    \item \textbf{Greedy Choice}
+    \begin{itemize}
+        \item \textit{(based on fractional knapsack)}
+        \item Suppose an optimal solution contains some amount of "best" $j^*$
+        \item To make up the rest of the solution, take from other items
+        \item Can replace those other items with $j^*$: still valid solution (weight does not change), and value does not decrease ($j^*$ was \textit{best}).
+    \end{itemize}
+    \item \textbf{Optimal Substructure}
+    \begin{itemize}
+        \item If we remove (...) from optimal solution, then remaining must be optimal too
+        \item Suppose that after removing, it is not the optimal. Then there is a another removed solution with better value. Combine this with what we removed, the solution becomes "more optimal" $\to$ contradiction!
+    \end{itemize}
+\end{itemize}
+
+\subsection{Examples}
+
+Fractional Knapsack
+
+Huffman Coding
+
+\vfill\null
+\columnbreak
+\section{Amortized}
+
+[WORST-CASE] For $n$ operations, if $T(n) < n \cdot f(n)$, then it's amortized in $O(f(n))$. 
+
+\textbf{METHODS}
+\begin{itemize}
+    \setlength{\itemsep}{0.2em}
+    \item \textbf{Aggregate}
+    \begin{itemize}
+        \item Basically a constructive proof
+    \end{itemize}
+    \item \textbf{Accounting}
+    \begin{itemize}
+        \item Charge the $i$-th operation an amortized cost $c(i)$.
+        \item (Prove that) Balance must \textbf{never be negative}:   
+        \item[] \[\forall n, \;\sum^n_{i=1}t(i) \leq \sum^n_{i=1}c(i) \]
+        \item Then the total amortized costs is an upper bound on total true cost,\textit{ actual cost $\leq$ amortized cost}
+    \end{itemize}
+    \item \textbf{Potential}
+    \begin{itemize}
+        \item Let $\phi$ be the algorithm/DS’s potential function. Let $\phi(i)$ be the potential at the end of the $i$-th operation. 
+        \begin{itemize}
+            \item $\phi(0) = 0$ — at beginning, 0 potential
+            \item $\phi(i) \geq 0, \forall i$ — non-negative potential for all ops
+        \end{itemize}
+        \item Then,
+        \item \textit{Amortized cost} of operation $i$ = actual cost of operation $i$ $+ \Delta\phi(i)$
+        \item Where potential diference $\Delta\phi(i) = \phi(i)-\phi(i-1)$ 
+        \item Show that \textit{amortized cost} of $n$ ops $\in O(g(n))$
+        \vspace{0.1em}
+        \item \textit{Key idea: $\Delta\phi(i)$ is sufficiently negative to nullify that expensive cost.}
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.5em}
+Note: for \textbf{potential method}
+\begin{itemize}
+    \item Typically you have to enumerate some cases, 
+    \item Then for each case, find the actual cost, find $\Delta \phi(i)$ for a hypothesized $\phi(i)$, then check the amortized cost.
+\end{itemize}
+
+\subsection{Examples}
+
+\textbf{Binary Counter - Potential Method}
+
+Set $\phi(i)$ as the number of $1$s in the counter \textbf{after} the $i$-th increment
+
+Proof:
+\begin{itemize}
+    \item Actual cost of $i$-th increment: $l_i+1$, \textit{where $l_i$ is the length of the longest $1$s suffix}
+    \item Find $\Delta\phi(i)$:
+    \begin{itemize}
+        \item[] Let $x$ be the number of $1$s after ($i-1$) increments
+        \item[] $\phi(i) = x-l_i+1$
+        \item[] and $\phi(i-1) = x$
+        \vspace{0.1em}
+        \item[] $\therefore \Delta\phi(i) = -l_i+1$
+    \end{itemize}
+    \item Amortized cost = Actual cost + $\Delta\phi(i)$:
+    \begin{itemize}
+        \item $(l_i+1)+(-l_i+1)= 2\in O(1)$
+    \end{itemize}
+\end{itemize}
+
+So amortized cost is $O(1)$.
+
+\newpage
+\section{Problem Reductions}
+
+\textbf{A reduces to B}:
+
+\begin{itemize}
+    \item \textbf{IN}: an instance $\alpha$ of A
+    \begin{itemize}
+        \item Convert $\alpha$ to an instance $\beta$ of B
+        \item Solve $\beta$ to obtain a solution $B(\alpha)$ for $\beta$
+        \item Convert $B(\beta)$ to a solution $A(\alpha)$ for $\alpha$
+    \end{itemize}
+    \item \textbf{OUT}: A solution $A(\alpha)$ for $\alpha$
+\end{itemize}
+
+Assuming $p(n)$ time conversions from A to B, with B solved on instances of size $n$ in $T(n)$ time, $\implies$ 
+There is a $T(p(n)) + O(p(n))$ algorithm to solve A on instances of size $n$.
+
+\subsection{Poly-time reduction:}
+
+\[A \leq_p B\]
+
+$\exists$ a $O(n^c)$ time reduction \textbf{from} $A$ \textbf{to} $B$ for some constant $c$.
+
+\begin{itemize}
+    \item B has poly $\implies$ A has poly
+    \item A \textbf{cannot} be solved in poly $\implies$ A \textbf{cannot} be solved in poly
+\end{itemize}
+
+Intuitively, A a special case of B: e.g. longest-palindromic being special case of LCS
+
+\subsection{Note: Time Complexity in Input Size}
+
+\textbf{Some Examples:}
+\begin{itemize}
+    \item Sorting:
+    \begin{itemize}
+        \item Input is $N$ $k-$bit integers. 
+        \item This $k$ is fixed, so the analysis is only dependent on $N$, same analysis as usual, $N \log N$
+    \end{itemize}
+    \item Fibonacci:
+    \begin{itemize}
+        \item And really, any single-integer input problem - \textit{it's bcz that's the input and not some datastructure that means there's this difference.}
+        \item We shouldn't describe time in terms of the integer value $N$, but rather the length of encoding of that integer $\log n$.
+        \item So because a DP implementation of \code{IFib} runs $N$ times (still described in terms of input \textit{value}), it is \textbf{not polynomial} $\leq c \cdot \log n$.
+    \end{itemize}
+\end{itemize}
+
+\textbf{Pseudo-polynomial}: polynomial in the \textit{numeric value} (could be exponential in encoded input length).
+
+\subsection{Decision vs Optimization}
+
+\begin{itemize}
+    \item Decision: Does $\exists$ solution $\leq k$?
+    \begin{itemize}
+        \item Maps instance space $I$ to solution set $\{YES, NO\}$
+    \end{itemize}
+    \item Optimization: What is the best solution?
+    \begin{itemize}
+        \item \textit{maximize, minimize, most optimal, longest, shortest, etc.}
+    \end{itemize}
+    \vspace{0.2em}
+    \item \textbf{Both reduce to each other!}
+    \begin{itemize}
+        \item Optimization gives you the true optimal, compare against desired $k$ in decision
+        \item Can use decision on different values of $k$, either iterate all or \code{binsearch}
+    \end{itemize}
+\end{itemize}
+\vspace{0.5em}
+
+\textbf{Karp Reduction:}
+
+Given two \textbf{decision} problems $A,B$, a polynomial time reduction from A to B: $A \leq_p B$ is as follows:
+\begin{itemize}
+    \item A \textbf{transformation} from instances $\alpha$ of $A$ to instances $\beta$ of $B$ that satisfies:
+    \begin{enumerate}
+        \item $\alpha$ is a \textit{YES-instance} for $A$  $\iff$ $\beta$ is a \textit{YES-instance} for $B$.
+        \item Transformation is \textit{polynomial time} in size of $\alpha$.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{VC \& IS}
+
+Note: min/max refers to the cardinalities
+
+\textbf{VC}: set of vertices that have every edge
+
+\textbf{IS}: set of vertices that don't form any edges in graph
+
+\vspace{0.4em}
+
+$X \subseteq V$ is a VC $\iff$$V \setminus X$ is an IS.
+
+$\therefore VC \leqp IS,\; IS \leqp VC$
+
+\section{NP-Complete}
+\begin{gather*}
+    \text{C-SAT} \leq_p \text{CNF-SAT} \leq_p \text{3-SAT} 
+\\ \leq_p\text{IS} \leq_p \text{VC} \leq_p \text{HS}
+\end{gather*}
+
+\subsection{Definitions}
+
+\textbf{Verifier}: verifier for problem $X$ is an algo $A$ that takes in an problem instance $I$ of $X$, a proposed solution (\textit{certificate}) $s$, and outputs \code{YES/NO}.
+
+\textbf{NP vs P}
+\begin{itemize}
+    \item NP: $\exists$ Polynomial-time verifier
+    \item P: $\exists$ Polynomial-time solution
+\end{itemize}
+
+\textbf{NP-hard, NP-complete}
+\begin{itemize}
+    \item $X$ is NP-hard: $\forall A \in NP, A \leqp X$ \textit{- all NP problems can reduce to $X$}
+    \item $X$ is NP-complete: $X$ is also provably \textit{in} NP.
+\end{itemize}
+
+
+\textbf{Some more notes}
+\begin{itemize}
+    \item $\exists P$ that is NP-complete $\implies P = NP$
+    \item $P \subseteq NP$
+\end{itemize}
+
+\subsection{SAT Family}
+
+(All NP-complete)
+
+\begin{itemize}
+    \setlength{\itemsep}{0.2em}
+    \item C-SAT: Given a DAG with vertices corresponding to AND, OR, NOT, does there exist a binary input that gives output 1
+    \item CNF-SAT
+    \begin{itemize}
+        \item CNF formula $\Phi$: just an AND of ORs (clauses)
+        \item Given a $\Phi$, does it have a satisfying truth assignment
+    \end{itemize}
+    \item 3-SAT
+    \begin{itemize}
+        \item Case of CNF-SAT where each ($a \lor b \lor c $) clause has 3 literals
+    \end{itemize}
+\end{itemize}
+
+\subsection{Proving problem $X$ is NP-Complete}
+
+\begin{itemize}
+    \item First show that $X \in NP$.
+    \item Then pick a known NP-complete problem $A$, prove that $A \leqp X$. (Prove NP-hard)
+    \begin{itemize}
+        \item Find \textbf{polynomial} time transformation.
+        \item Standard 2-way YES of A $\iff$ YES of B proof.
+    \end{itemize}
+\end{itemize}
+
+NOTE: typically when we are considering decision problems (basically always), the NP-hard proof \textit{could} involve the decision thresholds. So \textbf{always think of these!}
+
+\vspace{1em}
+
+\textbf{Proving something in NP}
+\begin{itemize}
+    \item State the certificate, then show it verifies the YES instance in poly time. 
+\end{itemize}
+
+\section{Linear-Time Stuff}
+
+\subsection{Linear-Time Sort}
+
+For $[0\dots k]$
+
+\textbf{Counting Sort}
+\begin{itemize}
+    \item Stable version with the prefix sums
+\end{itemize}
+
+\textbf{Radix Sort}
+\begin{itemize}
+    \item LSD version better
+    \item Use a fast stable at each digit
+\end{itemize}
+\vspace{0.4em}
+Time Analysis:
+\begin{itemize}
+    \setlength{\itemsep}{0.2em}
+    \item With $d$ digits, $d$ iterations of $O(n+k)$ → overall $O(d \cdot (n+k))$
+    \item Generalized:
+    \begin{itemize}
+        \item break up each $b$-bit word into $b/r$ groups of $r$-bit words
+        \item $d=b/r$ passes, each pass is $O(n + 2^r)$
+        \item Total $O(b/r(n+2^r))$
+    \end{itemize}
+    \item To ensure $n+2^r \in \Theta(n)$, $r \approx \log_2 n$.
+    \item Then total time is $O\left(\frac{b\cdot n}{\log_2n}\right)$
+    \item For integers in range $[0\dots n^d]$, $b = \log_2 n^d = d \cdot \log_2n$
+    \item Hence overall time is $O\left(\frac{d\cdot \log_2n \cdot n}{\log_2n}\right) = O(d\cdot n)$
+\end{itemize}
+
+\textbf{Radix Sort Time Summary}:
+\begin{itemize}
+    \item Runs in $O(d\cdot (n+k))$ if there are $d$ digits in range $[0\dots k-1]$
+    \item Runs in $O(\frac{b}{r}\cdot (n+2^r))$ on $b$-bit integers in base $2^r$
+\end{itemize}
+
+\subsection{Linear-Time Selection}
+
+\textbf{Quickselect}
+
+Expected Linear-Time
+
+\begin{itemize}
+    \item If \codeb{left == right} return \code{left}
+    \item Randomized\_Partition, resultant partition index $\to k$
+    \item If \codeb{i == k} return $k$
+    \item Else if \codeb{i < k} return Quickselect(A, left, k-1, i)
+    \item Else return Quickselect(A, k+1, right, i)
+\end{itemize}
+
+\textbf{Median-of-Medians}
+
+Worst-case Linear-Time
+
+\begin{itemize}
+    \item $n/5$
+    \item At least $3 \cdot \frac{n}{5} \cdot \frac{1}{2}$ elements $\leq$ or $\geq x$, so recursive call is at most $\frac{7n}{10}$ elements.
+    \item Recurrence: $T(n) \leq T(n/5) + T(7n/10) + \Theta(n)$
+    \begin{itemize}
+        \item Solve using recursion tree or substitution $\to T(n) \leq c\cdot n \in \Theta(n)$
+    \end{itemize}
+\end{itemize}
+
+\vspace{1em}
+Dynamic Order Statistics - bBST - $\log n$ ops
+
+\vfill\null
+
+\begin{center}
+\includegraphics[width=0.6\linewidth]{cs3230/images/P-vs-NP.png}
+\end{center}
+
+\newpage
+\section{Selected Algorithms}
+
+\subsection{Fibonacci}
+
+Fastest:
+
+\[\begin{pmatrix}F_{n+1}&F_n\\F_n& F_{n-1}\end{pmatrix} = \begin{pmatrix}1 & 1 \\ 1 & 0 \end{pmatrix}^n\]
+
+$a^n$ algo can compute $\begin{pmatrix}1 & 1 \\ 1 & 0 \end{pmatrix}^n$ in $O(\log n)$ time.
+
+\subsection{Strassen's Algorithm}
+
+For \textbf{matrix multiplication}
+
+At each level, on 2x2 submatrices,
+\begin{itemize}
+    \item 7 multiplications: $7T(n/2)$
+    \item 18 additions: $\Theta(n^2)$
+\end{itemize}
+
+Overall $T(n) \in \Theta(n^{\log_2 7 \approx 2.807})$
+
+\subsection{Karatsuba's Polynomial Multiplication}
+
+\begin{itemize}
+    \item A1 x B1, A2 x B2 computed as usual
+    \item But also compute a 3rd multiplication $(A1+A2)\cdot(B1+B2)$
+    \item Then the $x^{n/2}$ term can be computed based on that
+    \item so $T(n) = 3T(n/2) + \Theta(1) \in \Theta( n^{\log_23})$
+\end{itemize}
+
+\subsection{Binary Search}
+
+$\textbf{BinSearch}(A, lb, ub, x)$
+\begin{itemize}
+    \item if $(lb > ub)$, return \code{NO}
+    \item else:
+        \begin{itemize}
+            \item $\text{mid} \leftarrow \left\lfloor \frac{lb+ub}{2} \right\rfloor$
+            \item if $(x = A[mid)$, return \code{YES}
+            \item if $(x > A[mid], \textbf{ BinSearch}(  mid+1, ub  ))$
+            \item if $(x < A[mid], \textbf{ BinSearch}(  lb, mid-1  ))$
+        \end{itemize}
+\end{itemize}
+
+\subsection{Exponential-binary search}
+
+For very large $n$ compared to desired $k$:
+
+\begin{itemize}
+    \item First try $i=1, 2, 4\dots$ until find $i^*$ s.t. $i^* \geq k$
+    \item Know $k \in [i^*/2, i^*]$, so run BinSearch on range $[i^*/2, i^*]$
+    \item Cost is $\log(i^*)$ - 2 factor approx of $k$.
+\end{itemize}
+
+\subsection{Longest Common Subsequence}
+
+$O(mn)$
+
+Compute $LCS(i, j)$ for all $i \in 1\dots n$ and $j \in 1\dots m$ recursively. Where $LCS(i, j)$ is an LCS of **A[1…i] and B[1…j]**
+
+Base case: $\forall i, \;LCS(i,0) = \empty$  and  $\forall j, \;LCS(0, j) = \empty$
+Inductive step:
+\begin{itemize}
+    \item if $a_i \neq b_j$, $LCS(i, j)$ is the longer one of $LCS(i-1,j)$ and $LCS(i,j-1)$
+    \item if $a_i = b_j = x$, $LCS(i, j)$ is $LCS(i-1, j-1)\circ x$
+\end{itemize}
+
+
+\subsection{Knapsack (discrete)}
+
+$m[i,j]$ = the value of an optimal solution for the instance for $i$ items and $j$ capacity.
+
+Base cases:
+\begin{itemize}
+    \item if $j <0, -\infty$ 0 - \textit{impossible negative weight}
+    \item if $i=0 \land j \geq 0, 0$ - \textit{0 items → value = 0}
+\end{itemize}
+Inductive cases: \code{MAX} of
+\begin{itemize}
+    \item $m[n-1, W-w_n] + v_n$ - case 1: $n \in S$
+    \item $m[n-1, W]$ - case 2: $n \notin S$
+\end{itemize}
+
+\subsection{Change-making Problem}
+
+\[
+M[n] = 1+\min_{i\in [k]}M[n-d_i]
+\]
+
+\section{Selected Graph Problems}
+\[G = (V,E)\]
+
+
+\subsection{[SSSP] Bellman-Ford (DP)}
+
+(no negative weight cycles)
+
+Optimal substructure property of $L(v,i)$, path from source to $v$ with $\leq i$ edges.
+
+$O(|V| \cdot |E|)$ time, $O(|V|^2)$ or $O(|V|)$ space
+
+\subsection{[SSSP] Dijkstra's}
+
+(non-negative weights)
+
+$\textbf{Dijkstra}(G = (V, E), s \in V)$
+\begin{itemize}
+    \item $d(s) = 0$
+    \item $R = \{ s\}$
+    \item While $R \neq V$ (while there are unvisited vertices):
+    \begin{itemize}
+        \item Select $v \in V \setminus R$  to minimize $\min_{u \in R} \big(d(u) + w(u,v)\big)$ (Find neighbour $v$ with \textbf{smallest distance}) - heap
+        \item $d(v) = \min_{u \in R} \big(d(u) + w(u,v)\big)$ (Set distance of $v$)
+        \item Add $v$ to $R$ (mark as visited)
+    \end{itemize}
+\end{itemize}
+
+Consider $n = |V|, m=|E|$
+
+Time: $n$ \codeb{insert}, $n$ \codeb{extract-min}, at most $m$ \codeb{decrease-key}.
+
+\subsection{[APSP] Floyd-Warshall (DP)}
+
+$O(|V|^3)$
+
+\subsection{[MST] Prim's (Greedy)}
+
+Since $|E| \in O(|V|^2), \;\;T(n) \in O(|E|\log |V|)$
+
+\subsection{Clique}
+NP-complete
+
+For every pair of vertices $u,v \in$ subset $F$, $(u,v) \in E$
+
+\subsection{Hamiltonian Cycle/Path (HC)}
+NP-complete
+
+Hamiltonian: a cycle/path that visits \textbf{each vertex exactly once}.
+
+\subsection{TSP}
+NP-complete
+
+Given a list of cities and the distances between each pair of cities, what is the shortest possible route that visits each city exactly once and returns to the origin city?
+
+Note: decision version of TSP is TSP tour cost $\leq k$
+
+Seems like the lecture version requires a return to the origin vertex.
+
+\vspace{1em}
+\section{Selected Proofs}
+
+\subsection{3-SAT $\leqp$ IS}
+
+\begin{itemize}
+    \item consider $\Phi = C_1\land \dots \land C_m$, where $C_j = (l_{j1}\lor l_{j2} \lor l_{j3})$ with 3 literals
+    \begin{itemize}
+        \item Construct each $C_j$ into a triangle
+        \item Between any complementary literals ($x, \neg x$) connect edges
+    \end{itemize}
+    \item set $k=m$, Intuition is that 1 vertex = 1 clause
+    \item Polynomial construction in $\Theta(m)$, specifically $3m$ vertices
+\end{itemize}
+\vspace{0.5em}
+
+\textbf{($\implies$), if $\Phi$ is satisfiable,}
+\begin{itemize}
+    \item A satisfying assignment makes each clause true. So in \textbf{each clause}, at least 1 literal is true.
+    \item Pick 1 true literal in each clause → put its vertex in the IS
+    \item Observe that:
+    \begin{itemize}
+        \item Each clause pick one literal → each triangle pick one vertex. No two neighbor vertices in a triangle.
+        \item No chosen literals are complementary ($x$ and $\neg x$ cannot be both true), so those edges only have 1 vertex chosen
+    \end{itemize}
+\end{itemize}
+\vspace{0.5em}
+
+\textbf{($\impliedby$), if $G$ as an IS of size $m$,}
+\begin{itemize}
+    \item 1 vertex per clause → $m$ literals
+    \item Assigning each variable $x_i$:
+    \begin{itemize}
+        \item True if vertex $x_i$ is in IS
+        \item False if vertex $\neg x_i$ is in IS
+        \item doesn’t matter otherwise
+    \end{itemize}
+    \item Then each clause has at least one (the picked vertex) true literal.
+\end{itemize}
+
+QED :)
+
+% ===================== >>
+\vspace{2em}
+\section{MISC}
+
+For $0 < a < 1, T(n) = T(an) + T((1-a)n) + \Theta(n) \in \Theta(n \log n)$
+ 
+
+
+
+% ======= END END END END ===============
+
+\end{multicols}
+
+% =============================================================================================================
+
+
+
+
+% \section{FIXXXXXXXXX}
+% \begin{minipage}{0.4\linewidth} 
+
+
+    
+
+
+    
+% \end{minipage}%
+% \begin{minipage}{0.6\linewidth}   
+%     \begin{multicols}{2}
+%         More text.
+%     \end{multicols}
+% \end{minipage}
+
+\end{document}
